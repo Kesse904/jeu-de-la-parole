@@ -1,0 +1,30 @@
+# Le Message à deux
+
+Quiz à jouer à deux, à distance et en même temps, sur les 183 chapitres du Message de Matthieu 25:6 (605 questions, chacune avec sa référence).
+
+## Fichiers
+
+| Fichier | Rôle |
+|---|---|
+| `index.html` | L'écran et le déroulement du jeu |
+| `questions.js` | Les questions, classées par chapitre |
+| `reseau.js` | La liaison en direct entre les joueurs |
+| `mqtt.min.js` | Bibliothèque MQTT.js (licence MIT), utilisée par `reseau.js` |
+
+Site statique : aucune compilation, aucune variable d'environnement.
+
+## Essayer sur son ordinateur
+
+    python3 -m http.server 8000
+
+Puis ouvrir http://localhost:8000.
+
+## Ajouter ou corriger une question
+
+Dans `questions.js`, chaque question tient sur une ligne :
+
+    [paragraphe, "question", "bonne réponse", ["fausse 1", "fausse 2", "fausse 3"], "ce que dit le paragraphe"],
+
+## Liaison entre les joueurs
+
+Le lien d'invitation contient un code de salon. Les messages passent par deux relais MQTT publics (EMQX et HiveMQ), chiffrés avec une clé tirée de ce code. Ces relais gratuits n'offrent pas de garantie de disponibilité : s'ils ne répondent pas, le jeu seul et les codes de défi continuent de fonctionner. Pour utiliser votre propre relais, changez la liste `RELAIS` en haut de `reseau.js`.

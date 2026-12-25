@@ -8,10 +8,14 @@ const ALPHA = 'abcdefghjkmnpqrstuvwxyz23456789';
 const code = n => [...crypto.getRandomValues(new Uint8Array(n))].map(x => ALPHA[x % 31]).join('');
 const range = { lire(k) { try { return localStorage.getItem(k) } catch { return null } }, ecrire(k, v) { try { localStorage.setItem(k, v) } catch {} } };
 
-/* Salon : celui du lien, sinon le dernier utilisé, sinon un nouveau */
+/* Salon : l'adresse seule ouvre mon propre salon (j'en suis l'admin) ;
+   le lien d'invitation ouvre celui d'un autre (je suis invité, sans aucun réglage) */
 const duLien = /^#salon=([a-z0-9]{12})$/.exec(location.hash)?.[1];
-const salon = duLien || range.lire('kcSalon') || code(12);
-range.ecrire('kcSalon', salon);
+let mien = range.lire('kcMien');
+if (duLien && !mien) range.ecrire('kcSalon', ''); // ancien stockage : ce salon venait d'un lien
+if (!duLien && !mien) { mien = range.lire('kcSalon') || code(12); range.ecrire('kcMien', mien) }
+const salon = duLien || mien;
+window.INVITE = salon !== mien;
 window.INVITATION = location.origin + location.pathname + '#salon=' + salon;
 addEventListener('hashchange', () => location.reload());
 

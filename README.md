@@ -29,6 +29,8 @@ Dans `questions.js`, chaque question tient sur une ligne :
 
 La personne qui crée la partie en est l'admin : elle choisit 2, 3 ou 4 joueurs, lance la partie et peut retirer un joueur à tout moment. Un joueur retiré ne peut plus rejoindre cette partie.
 
+L'adresse du site seule ouvre votre propre salon, dont vous êtes l'admin. Le lien d'invitation (`#salon=…`) ouvre le site en invité : prénom et bouton « Rejoindre », sans aucun réglage.
+
 ## Liaison entre les joueurs
 
 Le lien d'invitation contient un code de salon. Les messages passent par deux relais MQTT publics (EMQX et HiveMQ), chiffrés avec une clé tirée de ce code. Ces relais gratuits n'offrent pas de garantie de disponibilité : s'ils ne répondent pas, le jeu seul et les codes de défi continuent de fonctionner. Pour utiliser votre propre relais, changez la liste `RELAIS` en haut de `reseau.js`.

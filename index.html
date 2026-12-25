@@ -2,8 +2,8 @@
 <html lang="fr" data-hero>
 <head>
 <meta charset="utf-8">
-<title>Le Message à deux</title>
-<meta name="description" content="Quiz à deux, à distance et en même temps, sur les 183 chapitres du Message de Matthieu 25:6.">
+<title>Jeu de la parole</title>
+<meta name="description" content="Quiz de 2 à 4 joueurs, à distance et en même temps, sur les 183 chapitres du Message de Matthieu 25:6.">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Young+Serif&display=swap">
@@ -30,8 +30,8 @@ label,legend{font-weight:700}fieldset{border:0;margin:0;padding:0}
 <body>
 <style>
 #app{display:grid;min-height:100%;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
-#scene{position:sticky;top:0;height:100vh;height:100dvh;background:#12505c}
-#scene svg{display:block;width:100%;height:100%}
+#scene{position:sticky;top:0;height:100vh;height:100dvh;background:#0c3a45;overflow:hidden;display:flex;align-items:flex-end}
+#scene svg{display:block;width:100%;height:min(100%,63vw);overflow:visible}
 #scene g.co{transition:transform .9s cubic-bezier(.3,1.3,.6,1)}
 #scene text{font:800 9px "Alegreya Sans",sans-serif;fill:#fff8e6;text-anchor:middle}
 .aile{animation:bat 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
@@ -45,7 +45,7 @@ label,legend{font-weight:700}fieldset{border:0;margin:0;padding:0}
 <defs>
 <linearGradient id="ci" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c3a45"/><stop offset="1" stop-color="#3f8f93"/></linearGradient>
 <linearGradient id="me" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c6a72"/><stop offset="1" stop-color="#0a3039"/></linearGradient>
-<g id="col"><path d="M-17 3-28-3-26 4-29 9-16 8Z" fill="#dfe6df"/><path d="M-18 4C-12-5 2-8 10-9 13-15 21-15 22-9L27-7 22-5C21 5 10 12-2 11-10 10-15 8-18 4Z" fill="#fffdf4"/><path d="M-16 6C-6 10 10 9 20-1 18 7 8 12-2 11-9 10-13 9-16 6Z" fill="#c9d6d2"/><path d="M22-9 27-7 22-5Z" fill="#e5482d"/><circle cx="17.5" cy="-9" r="1.3" fill="#10333b"/><path class="aile" d="M-7 0C-14-12-12-24-5-31-3-20 6-12 7-2 3 3-3 3-7 0Z" fill="#fff" stroke="#b9cbc8" stroke-width=".8"/></g>
+<g id="col"><path d="M-17 3-28-3-26 4-29 9-16 8Z" fill="#dfe6df"/><path d="M-18 4C-12-5 2-8 10-9 13-15 21-15 22-9L27-7 22-5C21 5 10 12-2 11-10 10-15 8-18 4Z" fill="#fffdf4"/><path d="M-16 6C-6 10 10 9 20-1 18 7 8 12-2 11-9 10-13 9-16 6Z" fill="#c9d6d2"/><path d="M22-9 27-7 22-5Z" fill="#e5482d"/><path d="M9-9C13-6 18-3 21.5-3.5L20.500 0C16 0 10-3 6-7Z" fill="currentColor"/><circle cx="17.5" cy="-9" r="1.3" fill="#10333b"/><path class="aile" d="M-7 0C-14-12-12-24-5-31-3-20 6-12 7-2 3 3-3 3-7 0Z" fill="#fff" stroke="#b9cbc8" stroke-width=".8"/></g>
 </defs>
 <rect y="-600" width="360" height="601" fill="#0c3a45"/><rect width="360" height="232" fill="url(#ci)"/>
 <circle cx="180" cy="38" r="62" fill="#f1d99a" opacity=".1"/><circle cx="180" cy="38" r="42" fill="#f1d99a" opacity=".16"/><circle cx="180" cy="38" r="28" fill="#fbe9b7"/><circle cx="180" cy="38" r="23" fill="#0c3a45"/>
@@ -55,8 +55,10 @@ label,legend{font-weight:700}fieldset{border:0;margin:0;padding:0}
 <g id="ech"></g>
 <ellipse cx="180" cy="239" rx="44" ry="5" fill="#d9f0e6" opacity=".4"/>
 <path d="M0 300C40 268 92 280 122 300Z" fill="#ead6a4"/><path d="M0 300C40 278 80 288 104 300Z" fill="#d3b97c"/>
-<g id="c0" class="co"><use href="#col"/><text id="t0" y="24"></text></g>
-<g id="c1" class="co"><use href="#col" transform="scale(-1 1)"/><text id="t1" y="24"></text></g>
+<g id="c0" class="co"><g id="v0"><use href="#col"/></g><text id="t0" y="22"></text></g>
+<g id="c1" class="co"><g id="v1"><use href="#col" transform="scale(-1 1)"/></g><text id="t1" y="22"></text></g>
+<g id="c2" class="co"><g id="v2"><use href="#col"/></g><text id="t2" y="22"></text></g>
+<g id="c3" class="co"><g id="v3"><use href="#col" transform="scale(-1 1)"/></g><text id="t3" y="22"></text></g>
 </svg>
 </div>
 <style>
@@ -81,6 +83,8 @@ label,legend{font-weight:700}fieldset{border:0;margin:0;padding:0}
 .exp{border-top:2px solid var(--ink);padding-top:14px}
 .res{display:grid;gap:14px}.res div b{display:block;font:400 44px/1 "Young Serif",serif}.res>div{display:grid;grid-template-columns:1fr auto;align-items:end;border-bottom:1px solid var(--line);padding-bottom:10px;gap:10px}
 .rev{padding:14px 0;border-bottom:1px solid var(--line)}
+.pion{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:8px;border:1px solid var(--ink)}.jo li{align-items:center}.jo button,.adm button{min-height:44px;padding:6px 14px}
+.adm summary{cursor:pointer;min-height:44px;font-weight:700;padding:9px 0}.pts{display:flex;flex-wrap:wrap;gap:6px 22px}
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;max-width:90vw;z-index:9}#toast:empty{display:none}
 </style>
 <section id="vue" aria-live="off"></section>
@@ -109,9 +113,9 @@ const versQ=d=>d&&typeof d.q=='string'&&Array.isArray(d.o)&&d.o.length==4?{ref:S
 const quest=id=>B[id]||perso[id]||(S.cq&&S.cq.id==id?versQ(S.cq):null);
 
 /* Réglages et état */
-let R=Object.assign({nom:'',ch:[],n:10,t:30},lire('kcReglages',{}));
+let R=Object.assign({nom:'',ch:[],n:10,t:30,mx:2},lire('kcReglages',{}));
 if(R.nb!==CHAPITRES.length){R.ch=[...CHAPITRES.map(c=>c.n),...(R.ch.includes(0)?[0]:[])];R.nb=CHAPITRES.length}
-const neuf=()=>({vue:'accueil',mode:null,host:false,hpid:null,g:null,k:0,et:'salon',qs:[],t:30,r:0,ph:'q',a:[],m:[],nx:0,cq:null,defi:null});
+const neuf=()=>({vue:'accueil',mode:null,host:false,hpid:null,g:null,k:0,et:'salon',qs:[],t:30,r:0,ph:'q',a:[],m:[],nx:0,cq:null,defi:null,mx:2,jl:[],ex:[]});
 let S=neuf(), t0=0, pid=lire('kcPid',null,session)||alea(10);ecrire('kcPid',pid,session);
 let room=null, etatLien='attente', db=null, peutEcrire=true, vuHote=0;
 const garder=()=>{if(session)ecrire('kcPartie',S.vue=='jeu'||S.vue=='salon'||S.vue=='fin'?{...S,quand:Date.now()}:null,session)};
@@ -120,21 +124,33 @@ const garder=()=>{if(session)ecrire('kcPartie',S.vue=='jeu'||S.vue=='salon'||S.v
 function publier(){garder();if(!room)return;
  const duo=S.mode=='duo';
  room.presence({v:1,pid,nom:nomOk(R.nom)||'Joueur',g:duo?S.g:null,h:duo&&S.host||null,et:duo?S.et:null,k:duo?S.k:null,a:duo?S.a:null,m:duo?S.m:null,nx:duo?S.nx:null,
-  qs:duo&&S.host?S.qs:null,t:duo&&S.host?S.t:null,r:duo&&S.host?S.r:null,ph:duo&&S.host?S.ph:null,cq:duo&&S.host?S.cq:null,nb:duo&&S.host?S.nb:null}).catch(()=>{})}
+  qs:duo&&S.host?S.qs:null,t:duo&&S.host?S.t:null,r:duo&&S.host?S.r:null,ph:duo&&S.host?S.ph:null,cq:duo&&S.host?S.cq:null,nb:duo&&S.host?S.nb:null,mx:duo&&S.host?S.mx:null,jl:duo&&S.host?S.jl:null,ex:duo&&S.host&&S.ex.length?S.ex:null}).catch(()=>{})}
 const autres=()=>{const vus={};if(room)for(const p of room.peers()){const d=p.presence;if(p.sameTab||!d||d.v!==1||typeof d.pid!='string'||d.pid==pid)continue;if(!vus[d.pid]||p.updatedAt>vus[d.pid].u)vus[d.pid]={d,u:p.updatedAt}}return Object.values(vus).map(x=>x.d)};
-const joueurs=()=>{const l=[{pid,nom:nomOk(R.nom)||'Vous',moi:true,a:S.a,m:S.m,nx:S.nx}];
- if(S.mode=='duo')for(const d of autres())if(d.g===S.g){const j=d.k===S.k;l.push({pid:d.pid,nom:nomOk(d.nom)||'Joueur',a:j&&Array.isArray(d.a)?d.a:[],m:j&&Array.isArray(d.m)?d.m:[],nx:j?+d.nx||0:0})}
+const rang=p=>Math.max(0,S.jl.indexOf(p));
+const joueurs=()=>{const l=[{pid,nom:nomOk(R.nom)||'Vous',moi:true,c:rang(pid),a:S.a,m:S.m,nx:S.nx}];
+ if(S.mode=='duo')for(const d of autres())if(d.g===S.g&&S.jl.includes(d.pid)){const j=d.k===S.k;l.push({pid:d.pid,nom:nomOk(d.nom)||'Joueur',c:rang(d.pid),a:j&&Array.isArray(d.a)?d.a:[],m:j&&Array.isArray(d.m)?d.m:[],nx:j?+d.nx||0:0})}
  return l};
+/* L’admin tient la liste des joueurs : il admet jusqu’à mx personnes et peut en retirer */
+function admettre(){if(S.mode!='duo'||!S.host||S.et!='salon')return;
+ const la=autres().filter(d=>d.g===S.g&&!d.h&&!S.ex.includes(d.pid)).map(d=>d.pid);
+ const l=[pid,...S.jl.filter(p=>p!=pid&&la.includes(p))];for(const p of la)if(l.length<S.mx&&!l.includes(p))l.push(p);
+ if(l.join()!=S.jl.join()){S.jl=l;publier()}}
+function retirer(p){if(!S.host||p==pid||!S.jl.includes(p))return;const j=joueurs().find(x=>x.pid==p);
+ S.ex=[...S.ex,p].slice(-20);S.jl=S.jl.filter(x=>x!=p);publier();toast(`${j?j.nom:'Le joueur'} a été retiré de la partie.`);
+ if(S.vue=='salon')salonMaj();else if(S.vue=='fin')fin();else if(S.vue=='jeu'){admin();attente();boucle()}scene()}
 const score=(j,fin)=>{let pts=0,ok=0;for(let i=0;i<fin;i++)if(j.a[i]===0){ok++;const x=Math.min(1,Math.max(0,(+j.m[i]||0)/(S.t*1000)));pts+=100+Math.round(50*(1-x))}return{pts,ok}};
 const faites=()=>S.vue=='fin'?S.qs.length:S.vue=='jeu'?S.r+(S.ph=='rep'?1:0):0;
 
 /* Scène */
+const TEINTES=['#e5482d','#f0b429','#2fa7c4','#9b6bd3'];
+const pion=j=>`<i class="pion" style="background:${TEINTES[j.c]||TEINTES[0]}"></i>`;
 $('ech').innerHTML='<g stroke-linecap="round"><path d="M160 240 168 40M200 240 192 40" stroke="#f1d99a" stroke-width="5"/>'+Array.from({length:12},(_,i)=>{const y=228-i*16,d=(240-y)/200*8;return`<path d="M${161+d} ${y}H${199-d}" stroke="${i%2?'#e2c37a':'#f1d99a'}" stroke-width="4"/>`}).join('')+'</g>';
-function scene(){const f=faites(),N=S.qs.length||10,js=joueurs();const riv=js.slice(1).sort((a,b)=>score(b,f).pts-score(a,f).pts)[0];
- const y=j=>228-(j&&S.vue!='salon'?score(j,f).ok/N*152:0);
- const acc=S.vue=='accueil'||S.vue=='questions';
- $('c0').setAttribute('transform','');$('c0').style.transform=`translate(122px,${acc?150:y(js[0])}px)`;$('t0').textContent=acc?'':js[0].nom.slice(0,12);
- $('c1').style.transform=`translate(238px,${acc?112:y(riv)}px)`;$('c1').style.opacity=acc||riv?1:.35;$('t1').textContent=acc||!riv?'':riv.nom.slice(0,12)}
+function scene(){const f=faites(),N=S.qs.length||10,acc=S.vue=='accueil'||S.vue=='questions';
+ const js=acc?[{c:0},{c:1}]:joueurs().slice(0,4),nb=acc?2:Math.max(js.length,S.mode=='duo'&&S.vue=='salon'?S.mx:1),serre=nb>2;
+ const X=serre?[139,221,104,256]:[122,238];
+ for(let i=0;i<4;i++){const g=$('c'+i),j=js[i],la=!!j||i<nb;g.style.opacity=j?1:la?.3:0;
+  g.style.transform=`translate(${X[i]??X[i-2]}px,${acc?[150,112][i]??228:228-(j&&S.vue!='salon'?score(j,f).ok/N*152:0)}px)`;
+  g.style.color=TEINTES[j?.c??i];$('v'+i).setAttribute('transform',serre?'scale(.6)':'');$('t'+i).textContent=j?.nom?j.nom.slice(0,serre?7:12):''}}
 
 /* Choix des questions */
 const ordreDefi=(ch,n,graine)=>{const ids=Object.keys(B).filter(i=>ch.includes(B[i].n));return melange(ids,hasard(graine)).slice(0,n)};
@@ -147,39 +163,44 @@ const dispo=()=>R.ch.reduce((s,n)=>s+(n?CHAPITRES.find(c=>c.n==n)?.q.length||0:O
 /* Vues */
 function lien(){const e=$('lien');if(!e)return;e.className='mut '+(etatLien=='on'?'on':'');e.textContent=etatLien=='on'?'Jeu en direct disponible':etatLien=='attente'?'Connexion au jeu en direct…':'Jeu en direct indisponible ici : jouez avec un code de défi (plus bas)';
  const b=$('creer');if(b)b.disabled=etatLien!='on'}
-function ouvertes(){const e=$('ouv');if(!e)return;const l=autres().filter(d=>d.h&&d.et=='salon'&&typeof d.g=='string');
- const cle=l.map(d=>d.pid+d.nom+d.nb).join();if(e.dataset.c==cle)return;e.dataset.c=cle;
- e.innerHTML=l.map(d=>`<div class="row partie"><span><b>${esc(nomOk(d.nom))}</b> vous attend, ${esc(+d.nb||0)} questions</span><button class="p" data-j="${esc(d.pid)}">Rejoindre</button></div>`).join('')}
+function ouvertes(){const e=$('ouv');if(!e)return;const l=autres().filter(d=>d.h&&d.et=='salon'&&typeof d.g=='string'&&!(Array.isArray(d.ex)&&d.ex.includes(pid)));
+ const pl=d=>[Array.isArray(d.jl)?d.jl.length:1,+d.mx||2];
+ const cle=l.map(d=>d.pid+d.nom+d.nb+pl(d)).join();if(e.dataset.c==cle)return;e.dataset.c=cle;
+ e.innerHTML=l.map(d=>`<div class="row partie"><span><b>${esc(nomOk(d.nom))}</b> vous attend : ${esc(+d.nb||0)} questions, ${pl(d).join('/')} joueurs</span><button class="p" data-j="${esc(d.pid)}" ${pl(d)[0]>=pl(d)[1]?'disabled':''}>${pl(d)[0]>=pl(d)[1]?'Complet':'Rejoindre'}</button></div>`).join('')}
 const seg=(nom,vals,v,suf='')=>`<div class="seg">${vals.map(x=>`<label><input type="radio" name="${nom}" id="${nom}${x}" value="${x}" ${x==v?'checked':''}><span>${x}${suf}</span></label>`).join('')}</div>`;
 const TR=[[1,50],[51,100],[101,150],[151,183]];
 const plat=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 function filtrer(){const s=plat($('cher').value.trim());document.querySelectorAll('#chap label').forEach(l=>{const n=l.querySelector('input').value;l.hidden=!!s&&(/^\d+$/.test(s)?!n.startsWith(s):!plat(l.textContent).includes(s))})}
 function accueil(){S.vue='accueil';const np=Object.keys(perso).length;
- V.innerHTML=`<div class="col"><div class="col" style="gap:8px"><h1>Le Message à deux</h1><p>Mêmes questions, au même moment, chacun chez soi. Chaque bonne réponse fait monter votre colombe.</p><p id="lien"></p></div>
- <div class="row"><button id="inviter">Copier le lien d’invitation</button><span class="mut">Envoyez-le à votre ami(e) : il ouvre votre salon privé.</span></div>
+ V.innerHTML=`<div class="col"><div class="col" style="gap:8px"><h1>Jeu de la parole</h1><p>Mêmes questions, au même moment, chacun chez soi. Chaque bonne réponse fait monter votre colombe.</p><p id="lien"></p></div>
+ ${window.INVITATION?`<div class="row"><button id="inviter">Copier le lien d’invitation</button><span class="mut">Envoyez-le à vos ami(e)s : il ouvre votre salon privé.</span></div>`:''}
  <div id="ouv" class="col" style="gap:10px"></div>
  <div><label for="nom">Votre prénom</label><input id="nom" maxlength="16" autocomplete="given-name" value="${esc(R.nom)}" style="margin-top:6px"></div>
+ <fieldset><legend>Nombre de joueurs</legend>${seg('mx',[2,3,4],R.mx)}</fieldset>
  <div class="row" style="align-items:start;gap:18px"><fieldset style="flex:1 1 230px"><legend>Nombre de questions</legend>${seg('n',[5,10,15,20],R.n)}</fieldset><fieldset style="flex:1 1 230px"><legend>Secondes par question</legend>${seg('t',[20,30,45,60],R.t)}</fieldset></div>
  <fieldset><div class="row" style="justify-content:space-between"><legend>Chapitres</legend><span><button class="l" id="tout">Tous les 183</button>&ensp;<button class="l" id="rien">Aucun</button></span></div>
  <label for="cher" class="mut" style="font-weight:500">Chercher un numéro ou un mot du titre</label><input id="cher" type="search" autocomplete="off" placeholder="146, colombes, prière…" style="margin:4px 0 10px"><div class="row" id="tr" style="gap:6px">${TR.map(([a,b],i)=>`<button data-t="${i}">${a} à ${b}</button>`).join('')}</div>
  <div id="chap" tabindex="0" aria-label="Liste des chapitres">${CHAPITRES.map(c=>`<label><input type="checkbox" id="ch${c.n}" value="${c.n}" ${R.ch.includes(c.n)?'checked':''}><span><b>Kc.${c.n}</b> ${esc(c.titre)}</span><span class="mut">${c.q.length}</span></label>`).join('')}${np?`<label><input type="checkbox" id="ch0" value="0" ${R.ch.includes(0)?'checked':''}><span><b>Nos questions</b> ajoutées par vous</span><span class="mut">${np}</span></label>`:''}</div>
  <p style="margin-top:10px"><button class="l" id="ajout">Ajouter nos propres questions</button></p></fieldset>
- <div class="act row"><button class="p" id="creer">Créer une partie à deux</button><button id="seul">Jouer seul</button><span class="mut" id="cpt"></span></div>
+ <div class="act row"><button class="p" id="creer">Créer une partie</button><button id="seul">Jouer seul</button><span class="mut" id="cpt"></span></div>
  <div><label for="defi">Code de défi reçu</label><p class="mut">Le code donne exactement les mêmes questions, même sans jeu en direct. Lancez-le ensemble au téléphone.</p><div class="row" style="margin-top:6px;flex-wrap:nowrap"><input id="defi" placeholder="ab3k-tout-10-30" autocapitalize="off" autocomplete="off"><button id="defiok">Jouer</button></div></div></div>`;
  lien();ouvertes();compte();scene()}
 function compte(){const d=dispo(),e=$('cpt');if(!e)return;e.textContent=d?`${Math.min(d,R.n)} questions, tirées parmi ${d} (${R.ch.filter(x=>x).length} chapitre${R.ch.filter(x=>x).length>1?'s':''})`:'Choisissez au moins un chapitre';$('seul').disabled=!d;$('creer').disabled=!d||etatLien!='on'}
-function reglages(){R.nom=nomOk($('nom').value);R.n=+document.querySelector('[name=n]:checked').value;R.t=+document.querySelector('[name=t]:checked').value;R.ch=[...document.querySelectorAll('#chap input:checked')].map(x=>+x.value);ecrire('kcReglages',R);compte()}
+function reglages(){R.nom=nomOk($('nom').value);R.n=+document.querySelector('[name=n]:checked').value;R.t=+document.querySelector('[name=t]:checked').value;R.mx=+document.querySelector('[name=mx]:checked').value;R.ch=[...document.querySelectorAll('#chap input:checked')].map(x=>+x.value);ecrire('kcReglages',R);compte()}
 const nomRequis=()=>{if(nomOk(R.nom))return true;toast('Écrivez d’abord votre prénom.');$('nom').focus();return false};
 
 function salon(){S.vue='salon';
  V.innerHTML=`<div class="col"><h1>${S.host?'Votre partie est ouverte':'Vous êtes dans la partie'}</h1>
- ${S.host?'<p>Envoyez le lien à votre ami(e) : votre partie apparaît en haut de sa page, avec le bouton « Rejoindre ».</p><div><button id="inviter">Copier le lien d’invitation</button></div>':'<p>La partie commence dès que l’hôte la lance.</p>'}
+ ${S.host?`<p>Vous êtes l’admin. ${window.INVITATION?'Envoyez le lien à vos ami(e)s : votre':'Vos ami(e)s ouvrent cette même page : votre'} partie apparaît en haut de leur page, avec le bouton « Rejoindre ».</p>${window.INVITATION?'<div><button id="inviter">Copier le lien d’invitation</button></div>':''}<fieldset><legend>Nombre de joueurs</legend>${seg('smx',[2,3,4],S.mx)}</fieldset>`:'<p>La partie commence dès que l’admin la lance.</p>'}
  <ul class="jo" id="jo"></ul><p id="infos" class="mut"></p>
  <div class="row">${S.host?'<button class="p" id="lancer" disabled>Commencer</button>':''}<button id="quitter">Quitter la partie</button></div></div>`;
  salonMaj();scene()}
-function salonMaj(){const l=joueurs();$('jo').innerHTML=l.map(j=>`<li><span>${esc(j.nom)}</span><span class="mut">${j.moi?'vous':'présent(e)'}</span></li>`).join('');
- const b=$('lancer');if(b)b.disabled=l.length<2;
- $('infos').textContent=l.length<2?'En attente d’un deuxième joueur…':S.host?`${S.qs.length} questions, ${S.t} secondes chacune.`:''}
+const ligneJ=j=>`<li><span>${pion(j)}${esc(j.nom)}${j.pid==S.jl[0]?' <span class="mut">admin</span>':''}${j.moi?' <span class="mut">(vous)</span>':''}</span>${S.host&&!j.moi?`<button data-ret="${esc(j.pid)}">Retirer</button>`:''}</li>`;
+function salonMaj(){const l=joueurs(),cle=l.map(j=>j.pid+j.nom+j.c).join();if($('jo').dataset.c!=cle){$('jo').dataset.c=cle;$('jo').innerHTML=l.map(ligneJ).join('')}
+ const b=$('lancer');if(b){b.disabled=l.length<2;b.textContent=l.length<2?'Commencer':`Commencer à ${l.length}`}
+ const m=S.mx-l.length;$('infos').textContent=`${l.length} joueur${l.length>1?'s':''} sur ${S.mx}. `+(m>0?`En attente de ${m} joueur${m>1?'s':''}${S.host&&l.length>1?', ou commencez sans attendre':''}.`:'La partie est au complet.')+(S.host?` ${S.qs.length} questions, ${S.t} secondes chacune.`:'')}
+/* Pendant le jeu, l’admin garde la main sur la liste */
+function admin(){const e=$('adm');if(!e)return;const l=joueurs();e.innerHTML=l.length>1?`<ul class="jo">${l.map(ligneJ).join('')}</ul>`:'<p class="mut">Vous êtes seul dans la partie.</p>'}
 
 function jeu(){S.vue='jeu';const id=S.qs[S.r],q=quest(id);
  if(!q){V.innerHTML='<p>Chargement de la question…</p>';return}
@@ -188,7 +209,8 @@ function jeu(){S.vue='jeu';const id=S.qs[S.r],q=quest(id);
  <p class="mut">Selon ${esc(q.ref)}, ${esc(q.titre)}</p><h2 class="q" tabindex="-1" id="qq">${esc(q.q)}</h2>
  <div class="rep">${ordre.map(o=>`<button data-o="${o}"><span>${esc(q.o[o])}</span><small></small></button>`).join('')}</div>
  <div id="suite" class="col" style="gap:14px"><p class="mut" id="att"></p></div>
- <p><button class="l" id="quitter">Quitter</button></p></div>`;
+ ${S.mode=='duo'&&S.host?'<details class="adm"><summary>Gérer les joueurs</summary><div id="adm"></div></details>':''}
+ <p><button class="l" id="quitter">Quitter</button></p></div>`;admin();
  if(S.ph=='rep')revele();else if(S.a[S.r]!=null)marquer();$('qq').focus({preventScroll:true});if(innerWidth<=760)V.scrollIntoView();scene();attente()}
 function marquer(){document.querySelectorAll('.rep button').forEach(b=>{b.disabled=true;b.classList.toggle('ch',+b.dataset.o===S.a[S.r])})}
 function repondre(o){if(S.vue!='jeu'||S.ph!='q'||S.a[S.r]!=null)return;S.a[S.r]=o;S.m[S.r]=Math.round(Math.min(Date.now()-t0,S.t*1000));marquer();publier();attente();boucle()}
@@ -199,16 +221,16 @@ function revele(){const q=quest(S.qs[S.r]);if(!q)return;const js=joueurs(),dern=
  document.querySelectorAll('.rep button').forEach(b=>{const o=+b.dataset.o;b.disabled=true;b.classList.toggle('bon',o==0);b.classList.toggle('faux',o>0&&o===S.a[S.r]);b.querySelector('small').textContent=js.filter(j=>j.a[S.r]===o).map(j=>j.moi?'vous':j.nom).join(', ')});
  const mien=S.a[S.r];const vus=lire('kcVues',{});vus[S.qs[S.r]]=Date.now();ecrire('kcVues',vus);
  $('suite').innerHTML=`<div class="exp"><b>${mien===0?'Bonne réponse.':mien==null||mien<0?'Temps écoulé.':'Ce n’est pas cela.'}</b> ${esc(q.e)} <span class="mut">(${esc(q.ref)})</span></div>
- ${js.length>1?`<p>${js.map(j=>`<b>${esc(j.nom)}</b> ${score(j,S.r+1).pts} pts`).join('&emsp;')}</p>`:''}
+ ${js.length>1?`<p class="pts">${js.map(j=>({...j,p:score(j,S.r+1).pts})).sort((a,b)=>b.p-a.p).map(j=>`<span>${pion(j)}<b>${esc(j.nom)}</b> ${j.p} pts</span>`).join('')}</p>`:''}
  <div class="row"><button class="p" id="suiv">${dern?'Voir le résultat':'Question suivante'}</button><button id="forcer" hidden>Continuer sans attendre</button></div><p class="mut" id="att"></p>`;
  if(S.nx>S.r)$('suiv').disabled=true;scene();attente()}
 
 function fin(){S.vue='fin';const N=S.qs.length,js=joueurs().map(j=>({...j,...score(j,N)})).sort((a,b)=>b.pts-a.pts),moi=js.find(j=>j.moi);
  const ega=js.length>1&&js[0].pts==js[1].pts;const rates=S.qs.map((id,i)=>[id,i]).filter(([,i])=>S.a[i]!==0);
- V.innerHTML=`<div class="col"><h1>${js.length>1?(ega?'Égalité parfaite':js[0].moi?'Votre colombe est la plus haute':`${esc(js[0].nom)} monte le plus haut`):`${moi.ok} bonne${moi.ok>1?'s':''} réponse${moi.ok>1?'s':''} sur ${N}`}</h1>
- <div class="res">${js.map(j=>`<div><span><strong>${esc(j.nom)}</strong><br><span class="mut">${j.ok} sur ${N} justes</span></span><b>${j.pts}</b></div>`).join('')}</div>
- <div class="row">${S.mode=='duo'?(S.host?'<button class="p" id="encore">Nouvelle manche</button>':'<p>L’hôte peut lancer une nouvelle manche.</p>'):'<button class="p" id="rejouer">Autres questions</button>'}<button id="quitter">Retour à l’accueil</button></div>
- ${S.defi?`<div><b>Défiez votre ami(e) sur les mêmes questions</b><p class="mut">Code : <span id="cd" style="user-select:all">${esc(S.defi)}</span></p><button id="copier" style="margin-top:8px">Copier le défi avec mon score</button></div>`:''}
+ V.innerHTML=`<div class="col"><h1>${js.length>1?(ega?(js.length>2?'Égalité en tête':'Égalité parfaite'):js[0].moi?'Votre colombe est la plus haute':`${esc(js[0].nom)} monte le plus haut`):`${moi.ok} bonne${moi.ok>1?'s':''} réponse${moi.ok>1?'s':''} sur ${N}`}</h1>
+ <div class="res">${js.map(j=>`<div><span>${pion(j)}<strong>${esc(j.nom)}</strong><br><span class="mut">${j.ok} sur ${N} justes</span>${S.host&&!j.moi?` <button class="l" data-ret="${esc(j.pid)}">Retirer</button>`:''}</span><b>${j.pts}</b></div>`).join('')}</div>
+ <div class="row">${S.mode=='duo'?(S.host?'<button class="p" id="encore">Nouvelle manche</button>':'<p>L’admin peut lancer une nouvelle manche.</p>'):'<button class="p" id="rejouer">Autres questions</button>'}<button id="quitter">Retour à l’accueil</button></div>
+ ${S.defi?`<div><b>Défiez vos ami(e)s sur les mêmes questions</b><p class="mut">Code : <span id="cd" style="user-select:all">${esc(S.defi)}</span></p><button id="copier" style="margin-top:8px">Copier le défi avec mon score</button></div>`:''}
  <div><h2>${rates.length?'À relire ensemble':'Rien à relire : tout est juste'}</h2>${rates.map(([id])=>{const q=quest(id)||{};return`<div class="rev"><p>${esc(q.q)}</p><p><b>${esc(q.o?.[0])}</b> <span class="mut">${esc(q.ref)}</span></p></div>`}).join('')}</div></div>`;
  V.scrollIntoView();scene();garder()}
 
@@ -238,9 +260,14 @@ function boucle(){
   if(!reste&&S.a[S.r]==null){S.a[S.r]=-1;S.m[S.r]=S.t*1000;marquer();publier();attente()}
   if(S.host&&S.a[S.r]!=null&&(joueurs().every(j=>j.a[S.r]!=null)||e>S.t*1000+2500)){S.ph='rep';revele();publier()}}
  else if(S.vue=='jeu'&&S.ph=='rep'&&S.host&&S.nx>S.r&&joueurs().every(j=>j.nx>S.r))suivant();
- if(S.mode=='duo'&&!S.host&&S.vue!='fin'&&vuHote&&Date.now()-vuHote>8000){vuHote=Date.now()+60000;toast('L’hôte est déconnecté. Patientez ou quittez la partie.',7000)}}
-setInterval(boucle,250);
+ if(S.mode=='duo'&&!S.host&&S.vue!='fin'&&vuHote&&Date.now()-vuHote>8000){vuHote=Date.now()+60000;toast('L’admin est déconnecté. Patientez ou quittez la partie.',7000)}}
+setInterval(boucle,250);setInterval(()=>{if(S.mode=='duo'&&!S.host&&horsListe)suivreHote()},1000);
+let horsListe=0;
 function suivreHote(){const h=autres().find(d=>d.pid===S.hpid&&d.h&&d.g===S.g);if(!h)return;vuHote=Date.now();
+ const sortir=m=>{S=neuf();accueil();publier();toast(m,7000)};
+ if(Array.isArray(h.ex)&&h.ex.includes(pid))return sortir('L’admin vous a retiré de la partie.');
+ S.jl=Array.isArray(h.jl)?h.jl.filter(x=>typeof x=='string').slice(0,4):[];S.mx=[2,3,4].includes(h.mx)?h.mx:2;
+ if(S.jl.includes(pid))horsListe=0;else{horsListe||=Date.now();if(Date.now()-horsListe>4000)return sortir(h.et=='salon'?'Cette partie est déjà au complet.':'La partie a commencé sans vous.');return}
  const qs=Array.isArray(h.qs)?h.qs.filter(x=>typeof x=='string').slice(0,20):[];const r=h.r|0;
  S.t=[20,30,45,60].includes(h.t)?h.t:30;S.cq=h.cq&&typeof h.cq=='object'?h.cq:null;
  if(h.k!==S.k||(h.et=='salon'&&S.et!='salon')){S.k=h.k;S.a=[];S.m=[];S.nx=0;S.et='salon';S.r=-1;S.qs=qs;salon();publier()}
@@ -249,19 +276,20 @@ function suivreHote(){const h=autres().find(d=>d.pid===S.hpid&&d.h&&d.g===S.g);i
   if(h.ph=='rep'&&S.ph!='rep'){if(S.a[r]==null){S.a[r]=-1;S.m[r]=S.t*1000;publier()}S.ph='rep';revele()}}
  else if(h.et=='fin'&&S.et!='fin'){S.et='fin';fin();publier()}}
 let cleFin='';
-function majPairs(){if(S.mode=='duo'&&!S.host)suivreHote();
- if(S.vue=='accueil')ouvertes();else if(S.vue=='salon')salonMaj();else if(S.vue=='jeu'){attente();scene()}
+function majPairs(){if(S.mode=='duo'){if(S.host)admettre();else suivreHote()}
+ if(S.vue=='accueil')ouvertes();else if(S.vue=='salon'){salonMaj();scene()}else if(S.vue=='jeu'){attente();scene()}
  else if(S.vue=='fin'&&S.mode=='duo'){const c=joueurs().map(j=>j.pid+score(j,S.qs.length).pts).join();if(c!=cleFin&&joueurs().length>1){cleFin=c;fin()}}
  boucle()}
 
 /* Actions */
 V.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const id=b.id;
  if(b.dataset.o)return repondre(+b.dataset.o);
- if(b.dataset.j){if($('nom'))reglages();if(!nomRequis())return;const h=autres().find(d=>d.pid===b.dataset.j&&d.h&&d.et=='salon');if(!h)return toast('Cette partie n’est plus ouverte.');S=neuf();S.mode='duo';S.g=h.g;S.hpid=h.pid;S.k=h.k;S.r=-1;vuHote=Date.now();salon();publier();return}
+ if(b.dataset.j){if($('nom'))reglages();if(!nomRequis())return;const h=autres().find(d=>d.pid===b.dataset.j&&d.h&&d.et=='salon');if(!h)return toast('Cette partie n’est plus ouverte.');S=neuf();S.mode='duo';S.g=h.g;S.hpid=h.pid;S.k=h.k;S.r=-1;S.jl=Array.isArray(h.jl)?h.jl:[];S.mx=+h.mx||2;horsListe=0;vuHote=Date.now();salon();publier();return}
+ if(b.dataset.ret)return retirer(b.dataset.ret);
  if(b.dataset.sup){b.disabled=true;try{await db.doc('questions/'+b.dataset.sup.slice(1)).delete()}catch{b.disabled=false;toast('Suppression impossible.')}return}
  if(b.dataset.t){const[a,z]=TR[b.dataset.t];document.querySelectorAll('#chap input').forEach(x=>x.checked=+x.value>=a&&+x.value<=z);reglages();document.querySelector('#ch'+a).scrollIntoView({block:'nearest'});return}
  if(id=='tout'||id=='rien'){document.querySelectorAll('#chap input').forEach(x=>x.checked=id=='tout');reglages()}
- else if(id=='creer'){reglages();if(!nomRequis())return;S=neuf();S.mode='duo';S.host=true;S.g=alea(6);S.k=Date.now();S.t=R.t;S.qs=tirer();S.nb=S.qs.length;salon();publier()}
+ else if(id=='creer'){reglages();if(!nomRequis())return;S=neuf();S.mode='duo';S.host=true;S.g=alea(6);S.k=Date.now();S.t=R.t;S.mx=R.mx;S.jl=[pid];S.qs=tirer();S.nb=S.qs.length;salon();publier()}
  else if(id=='seul'||id=='rejouer'){if($('nom'))reglages();lancerSolo()}
  else if(id=='defiok'){reglages();const d=lireDefi($('defi').value);if(!d)return toast('Ce code n’est pas complet. Recopiez-le en entier.');solo(d.g,d.ch,d.n,d.t)}
  else if(id=='lancer')commencer();
@@ -271,8 +299,9 @@ V.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||b
  else if(id=='encore'){S.k=Date.now();S.et='salon';S.a=[];S.m=[];S.nx=0;S.r=0;S.ph='q';S.qs=tirer();S.nb=S.qs.length;S.t=R.t;salon();publier()}
  else if(id=='ajout')pageQuestions();
  else if(id=='inviter'){try{await navigator.clipboard.writeText(window.INVITATION);toast('Lien copié. Collez-le dans WhatsApp ou un message.')}catch{toast(window.INVITATION,20000)}}
- else if(id=='copier'){const s=score(joueurs()[0],S.qs.length);const tx=`J’ai ${s.ok} bonnes réponses sur ${S.qs.length} (${s.pts} points) au quiz « Le Message à deux ». Fais mieux avec ce code de défi : ${S.defi} sur ${location.origin}`;try{await navigator.clipboard.writeText(tx);toast('Défi copié. Collez-le dans votre message.')}catch{toast('Copie refusée : sélectionnez le code à la main.')}}});
-V.addEventListener('change',e=>{if(S.vue=='accueil'&&!['defi','cher'].includes(e.target.id))reglages()});
+ else if(id=='copier'){const s=score(joueurs()[0],S.qs.length);const tx=`J’ai ${s.ok} bonnes réponses sur ${S.qs.length} (${s.pts} points) au quiz « Jeu de la parole ». Fais mieux avec ce code de défi : ${S.defi}${window.INVITATION?' sur '+location.origin:''}`;try{await navigator.clipboard.writeText(tx);toast('Défi copié. Collez-le dans votre message.')}catch{toast('Copie refusée : sélectionnez le code à la main.')}}});
+V.addEventListener('change',e=>{if(S.vue=='salon'&&e.target.name=='smx'){const n=+e.target.value;if(n<S.jl.length){$('smx'+S.mx).checked=true;return toast(`Retirez d’abord un joueur : vous êtes ${S.jl.length}.`)}S.mx=R.mx=n;ecrire('kcReglages',R);admettre();publier();salonMaj();scene();return}
+ if(S.vue=='accueil'&&!['defi','cher'].includes(e.target.id))reglages()});
 V.addEventListener('input',e=>{if(e.target.id=='cher')filtrer()});
 V.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,v=i=>$(i).value.trim(),o=[0,1,2,3].map(i=>v('q'+i));if(new Set(o.map(x=>x.toLowerCase())).size<4)return toast('Les quatre réponses doivent être différentes.');
  $('qok').disabled=true;try{await db.collection('questions').add({ref:v('qref'),q:v('qtxt'),o,e:v('qexp')});f.reset();if(!R.ch.includes(0)){R.ch.push(0);ecrire('kcReglages',R)}toast('Question enregistrée.')}catch(x){if(x&&x.code=='invalid_argument'){peutEcrire=false;toast('Vous n’avez pas le droit d’ajouter des questions ici.')}else toast('Enregistrement impossible pour le moment. Réessayez.')}

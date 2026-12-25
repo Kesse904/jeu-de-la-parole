@@ -1,6 +1,6 @@
-# Le Message à deux
+# Jeu de la parole
 
-Quiz à jouer à deux, à distance et en même temps, sur les 183 chapitres du Message de Matthieu 25:6 (605 questions, chacune avec sa référence).
+Quiz de 2 à 4 joueurs, à distance et en même temps, sur les 183 chapitres du Message de Matthieu 25:6 (605 questions, chacune avec sa référence).
 
 ## Fichiers
 
@@ -24,6 +24,10 @@ Puis ouvrir http://localhost:8000.
 Dans `questions.js`, chaque question tient sur une ligne :
 
     [paragraphe, "question", "bonne réponse", ["fausse 1", "fausse 2", "fausse 3"], "ce que dit le paragraphe"],
+
+## Rôle de l'admin
+
+La personne qui crée la partie en est l'admin : elle choisit 2, 3 ou 4 joueurs, lance la partie et peut retirer un joueur à tout moment. Un joueur retiré ne peut plus rejoindre cette partie.
 
 ## Liaison entre les joueurs
 

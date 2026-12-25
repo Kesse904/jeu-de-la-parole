@@ -37,4 +37,4 @@ L'appareil de l'admin mène le jeu : il envoie chaque seconde la question en cou
 
 ## Liaison entre les joueurs
 
-Le lien d'invitation contient un code de salon. Les messages passent par des relais MQTT publics (EMQX et HiveMQ), chiffrés avec une clé tirée de ce code. Ces relais gratuits n'offrent pas de garantie de disponibilité : s'ils ne répondent pas, le jeu seul et les codes de défi continuent de fonctionner. Pour utiliser votre propre relais, changez la liste `RELAIS` en haut de `reseau.js`.
+Le lien d'invitation contient un code de salon. Les messages passent par des relais MQTT publics (EMQX et HiveMQ), chiffrés avec une clé tirée de ce code. Ces relais gratuits n'offrent pas de garantie de disponibilité : s'ils ne répondent pas, le jeu seul continue de fonctionner. Pour utiliser votre propre relais, changez la liste `RELAIS` en haut de `reseau.js`.

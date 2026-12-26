@@ -93,6 +93,7 @@ label,legend{font-weight:700}fieldset{border:0;margin:0;padding:0}
 </main>
 <div id="toast" role="status"></div>
 <script src="questions.js"></script>
+<script src="phrases.js"></script>
 <script src="mqtt.min.js"></script>
 <script src="reseau.js"></script>
 <script>
@@ -110,12 +111,15 @@ const toast=(m,d=3500)=>{$('toast').textContent=m;clearTimeout(toast.t);toast.t=
 
 /* Banque de questions : celles du Message + celles que les joueurs ajoutent */
 const B={};CHAPITRES.forEach(c=>c.q.forEach((x,i)=>B[c.n+'-'+i]={ref:`Kc.${c.n}:${x[0]}`,titre:c.titre,q:x[1],o:[x[2],...x[3]],e:x[4],n:c.n}));
+CHAPITRES.forEach(c=>(PHRASES[c.n]||[]).forEach((x,i)=>B[c.n+'-c'+i]={ref:`Kc.${c.n}:${x[0]}`,titre:c.titre,q:`Complétez : « ${x[1].replace('¤','_____')} »`,o:[x[2],...x[3]],e:`« ${x[1].replace('¤',x[2])} »`,n:c.n,c:1}));
+const parChap={};Object.values(B).forEach(x=>parChap[x.n]=(parChap[x.n]||0)+1);
 let perso={}; // id -> question ajoutée
 const versQ=d=>d&&typeof d.q=='string'&&Array.isArray(d.o)&&d.o.length==4?{ref:String(d.ref||'').slice(0,40),titre:'Question ajoutée',q:d.q.slice(0,260),o:d.o.map(x=>String(x).slice(0,130)),e:String(d.e||'').slice(0,320),n:0}:null;
 const quest=id=>B[id]||perso[id]||(S.cq&&S.cq.id==id?versQ(S.cq):null);
 
 /* Réglages et état */
 let R=Object.assign({nom:'',ch:[],n:10,t:30,mx:2},lire('kcReglages',{}));
+if(R.n<10)R.n=10;
 if(R.nb!==CHAPITRES.length){R.ch=[...CHAPITRES.map(c=>c.n),...(R.ch.includes(0)?[0]:[])];R.nb=CHAPITRES.length}
 const neuf=()=>({vue:'accueil',mode:null,host:false,hpid:null,g:null,k:0,et:'salon',qs:[],t:30,r:0,ph:'q',a:[],m:[],nx:0,cq:null,mx:2,jl:[],ex:[],pa:null});
 let S=neuf(), t0=0, pid=lire('kcPid',null,session)||alea(10);ecrire('kcPid',pid,session);
@@ -156,9 +160,12 @@ function scene(){const f=faites(),N=S.qs.length||10,acc=S.vue=='accueil'||S.vue=
   g.style.color=TEINTES[j?.c??i];$('v'+i).setAttribute('transform',serre?'scale(.6)':'');$('t'+i).textContent=j?.nom?j.nom.slice(0,serre?7:12):''}}
 
 /* Choix des questions */
-function tirer(){const vus=lire('kcVues',{});const ids=[...Object.keys(B).filter(i=>R.ch.includes(B[i].n)),...(R.ch.includes(0)?Object.keys(perso):[])];
- return melange(ids,Math.random).sort((a,b)=>(vus[a]||0)-(vus[b]||0)).slice(0,R.n)}
-const dispo=()=>R.ch.reduce((s,n)=>s+(n?CHAPITRES.find(c=>c.n==n)?.q.length||0:Object.keys(perso).length),0);
+/* D’abord les questions jamais vues : au plus la moitié en questions rédigées, le reste en phrases à compléter ; ensuite les plus anciennes */
+function tirer(){const vus=lire('kcVues',{});const ids=melange([...Object.keys(B).filter(i=>R.ch.includes(B[i].n)),...(R.ch.includes(0)?Object.keys(perso):[])],Math.random);
+ const neuf=ids.filter(i=>!vus[i]),red=neuf.filter(i=>!B[i]?.c),phr=neuf.filter(i=>B[i]?.c),nr=Math.max(R.n-phr.length,Math.ceil(R.n/2));
+ const l=[...red.slice(0,nr),...phr].slice(0,R.n),anc=ids.filter(i=>vus[i]).sort((a,b)=>vus[a]-vus[b]);
+ return melange([...l,...anc.slice(0,R.n-l.length)],Math.random)}
+const dispo=()=>R.ch.reduce((s,n)=>s+(n?parChap[n]||0:Object.keys(perso).length),0);
 
 /* Vues */
 function lien(){const e=$('lien');if(!e)return;e.className='mut '+(etatLien=='on'?'on':'');e.textContent=etatLien=='on'?'Jeu en direct disponible':etatLien=='attente'?'Connexion au jeu en direct…':'Jeu en direct indisponible pour le moment. Rechargez la page pour réessayer.';
@@ -184,10 +191,10 @@ function accueil(){if(invite)return accueilInvite();S.vue='accueil';const np=Obj
  <div id="ouv" class="col" style="gap:10px"></div>
  <div><label for="nom">Votre prénom</label><input id="nom" maxlength="16" autocomplete="given-name" value="${esc(R.nom)}" style="margin-top:6px"></div>
  <fieldset><legend>Nombre de joueurs</legend>${seg('mx',[2,3,4],R.mx)}</fieldset>
- <div class="row" style="align-items:start;gap:18px"><fieldset style="flex:1 1 230px"><legend>Nombre de questions</legend>${seg('n',[5,10,15,20],R.n)}</fieldset><fieldset style="flex:1 1 230px"><legend>Secondes par question</legend>${seg('t',[20,30,45,60],R.t)}</fieldset></div>
+ <div class="row" style="align-items:start;gap:18px"><fieldset style="flex:1 1 230px"><legend>Nombre de questions</legend>${seg('n',[10,15,20,30],R.n)}</fieldset><fieldset style="flex:1 1 230px"><legend>Secondes par question</legend>${seg('t',[20,30,45,60],R.t)}</fieldset></div>
  <fieldset><div class="row" style="justify-content:space-between"><legend>Chapitres</legend><span><button class="l" id="tout">Tous les 183</button>&ensp;<button class="l" id="rien">Aucun</button></span></div>
  <label for="cher" class="mut" style="font-weight:500">Chercher un numéro ou un mot du titre</label><input id="cher" type="search" autocomplete="off" placeholder="146, colombes, prière…" style="margin:4px 0 10px"><div class="row" id="tr" style="gap:6px">${TR.map(([a,b],i)=>`<button data-t="${i}">${a} à ${b}</button>`).join('')}</div>
- <div id="chap" tabindex="0" aria-label="Liste des chapitres">${CHAPITRES.map(c=>`<label><input type="checkbox" id="ch${c.n}" value="${c.n}" ${R.ch.includes(c.n)?'checked':''}><span><b>Kc.${c.n}</b> ${esc(c.titre)}</span><span class="mut">${c.q.length}</span></label>`).join('')}${np?`<label><input type="checkbox" id="ch0" value="0" ${R.ch.includes(0)?'checked':''}><span><b>Nos questions</b> ajoutées par vous</span><span class="mut">${np}</span></label>`:''}</div>
+ <div id="chap" tabindex="0" aria-label="Liste des chapitres">${CHAPITRES.map(c=>`<label><input type="checkbox" id="ch${c.n}" value="${c.n}" ${R.ch.includes(c.n)?'checked':''}><span><b>Kc.${c.n}</b> ${esc(c.titre)}</span><span class="mut">${parChap[c.n]}</span></label>`).join('')}${np?`<label><input type="checkbox" id="ch0" value="0" ${R.ch.includes(0)?'checked':''}><span><b>Nos questions</b> ajoutées par vous</span><span class="mut">${np}</span></label>`:''}</div>
  <p style="margin-top:10px"><button class="l" id="ajout">Ajouter nos propres questions</button></p></fieldset>
  <div class="act row"><button class="p" id="creer">Créer une partie</button><button id="seul">Jouer seul</button><span class="mut" id="cpt"></span></div></div>`;
  lien();ouvertes();compte();scene()}

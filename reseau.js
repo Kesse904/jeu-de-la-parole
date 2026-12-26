@@ -22,7 +22,7 @@ window.SALON = salon.slice(0, 4).toUpperCase(); // repère à comparer entre jou
 let empreinte = null;
 async function version() {
   try {
-    const e = await Promise.all(['index.html', 'questions.js', 'reseau.js'].map(f => fetch(f, { method: 'HEAD', cache: 'no-store' }).then(r => r.ok ? r.headers.get('etag') : null)));
+    const e = await Promise.all(['index.html', 'questions.js', 'phrases.js', 'reseau.js'].map(f => fetch(f, { method: 'HEAD', cache: 'no-store' }).then(r => r.ok ? r.headers.get('etag') : null)));
     if (e.some(x => !x)) return; const v = e.join();
     if (empreinte && empreinte != v && window.auRepos?.()) location.reload(); else empreinte ??= v;
   } catch {}

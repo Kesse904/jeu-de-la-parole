@@ -1,6 +1,6 @@
 # Jeu de la parole
 
-Quiz de 2 à 4 joueurs, à distance et en même temps, sur les 183 chapitres du Message de Matthieu 25:6 (605 questions, chacune avec sa référence).
+Quiz de 2 à 4 joueurs, à distance et en même temps, sur les 183 chapitres du Message de Matthieu 25:6 (661 questions rédigées et 5 119 phrases à compléter, chacune avec sa référence).
 
 ## Fichiers
 
@@ -8,6 +8,7 @@ Quiz de 2 à 4 joueurs, à distance et en même temps, sur les 183 chapitres du 
 |---|---|
 | `index.html` | L'écran et le déroulement du jeu |
 | `questions.js` | Les questions, classées par chapitre |
+| `phrases.js` | Les phrases à compléter, reprises mot pour mot des prédications |
 | `reseau.js` | La liaison en direct entre les joueurs |
 | `mqtt.min.js` | Bibliothèque MQTT.js (licence MIT), utilisée par `reseau.js` |
 
@@ -24,6 +25,12 @@ Puis ouvrir http://localhost:8000.
 Dans `questions.js`, chaque question tient sur une ligne :
 
     [paragraphe, "question", "bonne réponse", ["fausse 1", "fausse 2", "fausse 3"], "ce que dit le paragraphe"],
+
+Dans `phrases.js`, le mot à trouver est remplacé par `¤` :
+
+    [paragraphe, "phrase avec ¤", "mot", ["autre mot 1", "autre mot 2", "autre mot 3"]],
+
+Le jeu propose d'abord les questions que l'admin n'a jamais vues sur son appareil, puis les plus anciennes.
 
 ## Rôle de l'admin
 
